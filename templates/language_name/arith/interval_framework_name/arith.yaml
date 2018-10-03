@@ -65,14 +65,14 @@ entire_interval_float:
 entire_interval_long_double:
 
 #
-# Positive and negative infinity literals for different data types
+# Decorated empty interval for different data types.
+# Use the token ${DEC} where the translation of the decoration shall be
+# inserted.
+# Example: "I<double>::empty($DEC)" and "I<float>::empty($DEC)"
 #
-infinity_plus_double:
-infinity_plus_float:
-infinity_plus_long_double:
-infinity_minus_double:
-infinity_minus_float:
-infinity_minus_long_double:
+decorated_empty_interval_double:
+decorated_empty_interval_float:
+decorated_empty_interval_long_double:
 
 #
 # Decorated entire interval for different data types.
@@ -112,12 +112,6 @@ decorator_ill:
 decorator_trv:
 
 #
-# An operation which returns the decoration of a decorated interval.
-# Example: decoration(${ARG1})
-#
-decorator_get_operation:
-
-#
 # The comparison operators <= and >= for two decorations.
 # Example: (${ARG1} <= ${ARG2})
 #          (${ARG1} >= ${ARG2})
@@ -145,6 +139,20 @@ overlap_overlappedBy:
 overlap_metBy:
 overlap_after:
 
+#
+# Signaled exceptions 
+#
+exception_UndefinedOperation:
+exception_PossiblyUndefinedOperation:
+exception_InvalidOperand:
+exception_IntvlPartOfNaI:
+exception_IntvlOverflow:
+
+# Check for no exception
+exception_no_exception:
+
+# Cleanup any previous signaled exceptions
+clear_exceptions:
 
 #
 # Translations of operations.
@@ -166,8 +174,12 @@ op_intersection*:
 op_convexHull*:
 
 # Constructors
-op_numsToInterval*:
-op_textToInterval*:
+op_b-numsToInterval*:
+op_d-numsToInterval*:
+op_b-textToInterval*:
+op_d-textToInterval*:
+op_setDec*:
+op_newDec*:
 
 # Basic operations
 op_neg*:
@@ -226,6 +238,7 @@ op_wid*:
 op_rad*:
 op_mag*:
 op_mig*:
+op_midRad*:
 
 # Boolean functions of intervals
 op_equal*:
@@ -271,6 +284,7 @@ op_atan2Rev2*:
 # Two output division
 op_mulRevToPair*:
 
-# Extended interval comparison
-op_overlap*:
+op_intervalPart*:
+op_decorationPart*:
+op_setDec*:
 

@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 
-ITF1788_HOME="$( cd "$( dirname "$0" )" && pwd )"
-cd "${ITF1788_HOME}/src"
+ITF1788_HOME=`dirname "$0"`
 
-if [ ! $@ ]; then
-    python3 "$ITF1788_HOME/src/main.py" -s "${ITF1788_HOME}/itl/" -o "${ITF1788_HOME}/output/"
+if [ ! "$@" ]; then
+    PYTHONPATH="$ITF1788_HOME" python3 -m itf1788 -s "$ITF1788_HOME/itl" -o "$ITF1788_HOME/output"
 else
-    python3 main.py $@
+    PYTHONPATH="$ITF1788_HOME" python3 -m itf1788 "@*"
 fi

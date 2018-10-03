@@ -1,0 +1,73 @@
+#
+#                              ITF1788
+#
+#   Interval Test Framework for IEEE 1788 Standard for Interval Arithmetic
+#
+#
+#   Copyright 2014-2015
+#
+#   Marco Nehmeier (nehmeier@informatik.uni-wuerzburg.de)
+#   Maximilian Kiesner (maximilian.kiesner@stud-mail.uni-wuerzburg.de)
+#   Oliver Heimlich (oheim@posteo.de)
+#
+#   Department of Computer Science
+#   University of Wuerzburg, Germany
+#
+#   Licensed under the Apache License, Version 2.0 (the "License");
+#   you may not use this file except in compliance with the License.
+#   You may obtain a copy of the License at
+#
+#       http://www.apache.org/licenses/LICENSE-2.0
+#
+#   Unless required by applicable law or agreed to in writing, software
+#   distributed under the License is distributed on an "AS IS" BASIS,
+#   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#   See the License for the specific language governing permissions and
+#   limitations under the License.
+
+imports: |
+testfile_seq: |
+    $COMMENTS
+    $TESTLIB_IMPORTS
+    $ARITHLIB_IMPORTS
+    $PREAMBLE
+    try; error ("__FILE__"); catch
+        test (lasterror.stack.file, "quiet", stdout);
+    end_try_catch;
+    
+    %!function assert_warn (observed_value, expected_value)
+    %!    if (not (isequaln (observed_value, expected_value)))
+    %!        observed_expression = regexprep (argn(1, :), '\s+$', '');
+    %!        expected_expression = regexprep (argn(2, :), '\s+$', '');
+    %!        observed_as_char = disp (observed_value)(1 : end - 1);
+    %!        expected_as_char = disp(expected_value)(1 : end - 1);
+    %!        warning ([observed_expression, " != ", expected_expression, ...
+    %!                 "\n         ", observed_as_char, " != ", expected_as_char]);
+    %!    endif
+    %!endfunction
+    
+    $TESTCASES
+testcase_seq: |
+    ## $TC_NAME
+    $COMMENTS
+    $TESTS
+# Signals are assumed to be implemented as warnings in Octave.
+# It is not required to check for occurrence of unexpected warnings,
+# since these will be visible as console output of the test.
+test_seq: |
+    $COMMENTS
+    %!test
+    $ASSERTS
+test_signal_seq: |
+    $COMMENTS
+    %!warning id=$EXCEPTION
+    $ASSERTS
+
+# assert (X, Y) does not work with custom types
+# assert (X == Y) may fail when comparing decorated intervals with bare intervals, see bug #42735
+# assert (eq (X, Y)) fails if X and Y are strings of different length
+# assert (all (eq (X, Y))) would throw a warning and does not abort when comparing decorated interval with bare intervals (implicit promotion of bare intervals)
+# assert (isequal (X, Y)) fails for interval matrices, see bug #44334, but that's not a problem because ITF1788 does not support interval matrices
+assert_equals: "%! assert (isequaln ($ARG1, $ARG2))"
+assert_equals_warning: "%! assert_warn ($ARG1, $ARG2)"
+assert_true: "%! assert ($ARG1)"
